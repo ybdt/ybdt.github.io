@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>顶级C2免杀技术介绍 | 卡卡罗特取西经</title><meta name="author" content="ybdt"><meta name="copyright" content="ybdt"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#0d0d0d"><meta name="description" content="0x01 前言Nighthawk于2026年7月16日宣布Nighthawk 1.0发布，代号为Apex，Apex是顶峰的意思，之前版本号都是0.x系列，本次是1.0，足见MDSec团队对此次更新是相当满意 Nighthawk堪称世界顶级C2之一，在某些底层对抗场景中，甚至比Cobalt Strike还要硬核，本文就来拆解一下，目前世界最顶级的C2在使用哪些Evasion技术 如果你是红队，可以参">
+<meta property="og:type" content="article">
+<meta property="og:title" content="顶级C2免杀技术介绍">
+<meta property="og:url" content="http://example.com/2026/08/27/%E9%A1%B6%E7%BA%A7C2%E5%85%8D%E6%9D%80%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D/index.html">
+<meta property="og:site_name" content="卡卡罗特取西经">
+<meta property="og:description" content="0x01 前言Nighthawk于2026年7月16日宣布Nighthawk 1.0发布，代号为Apex，Apex是顶峰的意思，之前版本号都是0.x系列，本次是1.0，足见MDSec团队对此次更新是相当满意 Nighthawk堪称世界顶级C2之一，在某些底层对抗场景中，甚至比Cobalt Strike还要硬核，本文就来拆解一下，目前世界最顶级的C2在使用哪些Evasion技术 如果你是红队，可以参">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png">
+<meta property="article:published_time" content="2026-08-27T15:52:39.000Z">
+<meta property="article:modified_time" content="2026-08-27T15:53:38.196Z">
+<meta property="article:author" content="ybdt">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://example.com/2026/08/27/%E9%A1%B6%E7%BA%A7C2%E5%85%8D%E6%9D%80%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=4.13.0"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false},
+  copy: {
+    success: 'Copy Successful',
+    error: 'Copy Error',
+    noSupport: 'Browser Not Supported'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: 'Just now',
+    min: 'minutes ago',
+    hour: 'hours ago',
+    day: 'days ago',
+    month: 'months ago'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.11.1/dist/infinitegrid.min.js',
+    buttonText: 'Load More'
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '顶级C2免杀技术介绍',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-08-27 23:53:38'
+}</script><script>(win=>{
+      win.saveToLocal = {
+        set: (key, value, ttl) => {
+          if (ttl === 0) return
+          const now = Date.now()
+          const expiry = now + ttl * 86400000
+          const item = {
+            value,
+            expiry
+          }
+          localStorage.setItem(key, JSON.stringify(item))
+        },
+      
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+      
+          if (!itemStr) {
+            return undefined
+          }
+          const item = JSON.parse(itemStr)
+          const now = Date.now()
+      
+          if (now > item.expiry) {
+            localStorage.removeItem(key)
+            return undefined
+          }
+          return item.value
+        }
+      }
+    
+      win.getScript = (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        script.onerror = reject
+        script.onload = script.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          script.onload = script.onreadystatechange = null
+          resolve()
+        }
+
+        Object.keys(attr).forEach(key => {
+          script.setAttribute(key, attr[key])
+        })
+
+        document.head.appendChild(script)
+      })
+    
+      win.getCSS = (url, id = false) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onerror = reject
+        link.onload = link.onreadystatechange = function() {
+          const loadState = this.readyState
+          if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+          link.onload = link.onreadystatechange = null
+          resolve()
+        }
+        document.head.appendChild(link)
+      })
+    
+      win.activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      win.activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+      const t = saveToLocal.get('theme')
+    
+        if (t === 'dark') activateDarkMode()
+        else if (t === 'light') activateLightMode()
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        if (asideStatus === 'hide') {
+          document.documentElement.classList.add('hide-aside')
+        } else {
+          document.documentElement.classList.remove('hide-aside')
+        }
+      }
+    
+      const detectApple = () => {
+        if(/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)){
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })(window)</script><meta name="generator" content="Hexo 6.0.0"><link rel="alternate" href="/atom.xml" title="卡卡罗特取西经" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img is-center"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="sidebar-site-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">51</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">8</div></a></div><hr class="custom-hr"/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a href="/" title="卡卡罗特取西经"><span class="site-name">卡卡罗特取西经</span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-heart"></i><span> About</span></a></div></div><div id="toggle-menu"><a class="site-page" href="javascript:void(0);"><i class="fas fa-bars fa-fw"></i></a></div></div></nav><div id="post-info"><h1 class="post-title">顶级C2免杀技术介绍</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">Created</span><time class="post-meta-date-created" datetime="2026-08-27T15:52:39.000Z" title="Created 2026-08-27 23:52:39">2026-08-27</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">Updated</span><time class="post-meta-date-updated" datetime="2026-08-27T15:53:38.196Z" title="Updated 2026-08-27 23:53:38">2026-08-27</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%94%BB%E9%98%B2%E7%A0%94%E7%A9%B6/">攻防研究</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title="顶级C2免杀技术介绍"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">Post Views:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h1 id="0x01-前言"><a href="#0x01-前言" class="headerlink" title="0x01 前言"></a>0x01 前言</h1><p>Nighthawk于2026年7月16日宣布Nighthawk 1.0发布，代号为Apex，Apex是顶峰的意思，之前版本号都是0.x系列，本次是1.0，足见MDSec团队对此次更新是相当满意</p>
+<p>Nighthawk堪称世界顶级C2之一，在某些底层对抗场景中，甚至比Cobalt Strike还要硬核，本文就来拆解一下，目前世界最顶级的C2在使用哪些Evasion技术</p>
+<p>如果你是红队，可以参考它的技术扩展自己的C2，如果你是蓝队，可以参考它的技术提取检测特征</p>
+<h1 id="0x02-介绍"><a href="#0x02-介绍" class="headerlink" title="0x02 介绍"></a>0x02 介绍</h1><h2 id="2-1-UI重构"><a href="#2-1-UI重构" class="headerlink" title="2.1 UI重构"></a>2.1 UI重构</h2><p>基于Avalonia重构客户端，Avalonia是一个开源的、跨平台的.NET UI框架，一套CSharp代码，可以构建运行在Windows、MacOS、Linux、iOS、Android以及Web上的现代桌面和移动端应用程序</p>
+<p>关于Nighthawk的UI部分，MDSec提到了2点优势：</p>
+<ol>
+<li>可以同时开启多个窗口，一个用于Hidden Desktop Session监控桌面，一个用于交互式Terminal操作</li>
+<li>前端UI的每个元素都可以通过配置文件配置，包括字体、布局、颜色、背景等等</li>
+</ol>
+<p>这对于想开发C2的同学，可以借鉴参考</p>
+<h2 id="2-2-可躲避CET的调用栈伪装技术"><a href="#2-2-可躲避CET的调用栈伪装技术" class="headerlink" title="2.2 可躲避CET的调用栈伪装技术"></a>2.2 可躲避CET的调用栈伪装技术</h2><p>这里涉及到了CET，有些同学可能没听过，先介绍一下CET</p>
+<h3 id="CET"><a href="#CET" class="headerlink" title="CET"></a>CET</h3><p>CET（Control-flow Enforcement Technology），控制流强制技术，是Intel/AMD公司在CPU层面实现的防御技术</p>
+<p>我们都知道CPU执行call指令时，会将返回地址压入栈中，对于开启CET的进程，CPU在执行call指令时，会同时将返回地址压入用户栈（RSP）和影子栈（SSP），当执行ret指令时，CPU会强制比较RSP和SSP的值是否一致，如果不一致则会抛出异常并强行终止进程</p>
+<p>至于SSP所在的内存，是由Windows内核专门分配，且受CPU硬件强行保护的一块特殊虚拟内存页</p>
+<h3 id="技术1：gadgets"><a href="#技术1：gadgets" class="headerlink" title="技术1：gadgets"></a>技术1：gadgets</h3><p>这是2个可躲避CET的调用栈伪装技术中的一个，另一个MDSec团队命名为syscalls</p>
+<p>MDSec团队声称，早在2024年，随着操作系统和硬件对CET的支持日益普及，他们就意识到CET是必须解决的难题，于是他们在2024年11月的v0.4版本中，对beacon内部的很多免杀技术添加了CET支持，因此可以注入到开启CET的进程，如Edge、Chrome（例如执行Syscall时的Stack Spoofing、Thread Hijacking在未适配CET前，是直接修改内存或栈帧的，直接修改内存或栈帧会导致和影子栈不一致，触发CET，进而导致进程崩溃，所以添加CET支持可以绕过影子栈，不让程序崩溃）</p>
+<p>其中一项没添加CET支持的是beacon进入睡眠时的Stack Masking</p>
+<p>在2025年9月，他们借助Process Instumentation Callback技术，可以在NHLoader加载Nighthawk本体的过程中绕过CET，以及sRDI期间加载任何第三方DLL时绕过CET，这在当时是第一个实现这个技术的商业或开源Implant，然而有一个缺点，就是在beacon睡眠时的Stack Masking不支持CET</p>
+<p>Nighthawk 1.0引入的2个新的技术gadgets和syscalls，都支持兼容CET的睡眠时Stack Masking，可应用在Nighthawk本体和后渗透工具中</p>
+<p>其中gadgets技术用到了COOP（伪造面向对象编程），复用内存中已有的小的代码片段：<a target="_blank" rel="noopener" href="https://www.matteomalvica.com/blog/2022/09/22/bypassing-intel-cet-counterfeit-objects/">https://www.matteomalvica.com/blog/2022/09/22/bypassing-intel-cet-counterfeit-objects/</a></p>
+<h2 id="技术2：syscalls"><a href="#技术2：syscalls" class="headerlink" title="技术2：syscalls"></a>技术2：syscalls</h2><p>这项技术允许对syscall进行混淆，包括由导入函数发起的syscall，相比gadgets技术关键的不同是，混淆发生在通往内核的入口</p>
+<p>这部分内容本来已经翻译了，不过主要是讲在Nighthawk中如何使用，参考意义不大，还是删掉，有兴趣可以看原文，其中提到的通过汇编指令动态计算偏移，值得学习</p>
+<h2 id="2-3-BOF加载器改进"><a href="#2-3-BOF加载器改进" class="headerlink" title="2.3 BOF加载器改进"></a>2.3 BOF加载器改进</h2><p>早在2023年9月份的0.2.6版本中，MDSec团队为PE和COFF的执行添加了Module Stomping支持，用于规避PE执行或COFF执行时memory private的问题，使用Module Stomping后，函数的返回地址最终落在了合法dll的地址空间中，但现代EDR不仅检查返回地址，在x64 Windows中，SEH和栈展开依赖.pdata节的metadata，里面记录着每一个函数的起始地址，以及应该如何恢复栈帧，如果module-stomped code没有相应的metadata，则视为恶意代码</p>
+<p>本次发布添加了在Module-Stomped过程中，对.pdata节中metadata的支持，提供了一个更高级的Module Stomping</p>
+<h2 id="2-4-新的NHLoader功能"><a href="#2-4-新的NHLoader功能" class="headerlink" title="2.4 新的NHLoader功能"></a>2.4 新的NHLoader功能</h2><ol>
+<li>新的二进制文件感染技术，可以嵌入或分离payload在感染的二进制文件中</li>
+<li>支持在感染的二进制文件中以多种形式编码shellcode，包括BMP、base32、WAV、PNG、XML</li>
+<li>支持读取shellcode从大量额外的位置，包括备用文件（可以ini配置文件，或者ADS数据流等等）、URL、注册表</li>
+<li>一个新的持久化模式，除了服务二进制和COM hijacking DLLs外，还允许注册新的WMI事件订阅，或者任务计划创建</li>
+<li>对命令行下json配置提供新的支持</li>
+</ol>
+<h2 id="2-5-其他改进"><a href="#2-5-其他改进" class="headerlink" title="2.5 其他改进"></a>2.5 其他改进</h2><ol>
+<li>C2监听器用.NET重写允许多个监听器共享同一个端口</li>
+<li>API支持对于，除了发送给beacon之前修改请求，返回给操作者之前修改相应，还可以接收提醒拦截命令的运行</li>
+<li>重新引入spri和stag命令，用于在报告期间的日志输出中标记重要事件</li>
+<li>添加了对Cobalt Strike BeaconDownload API的支持</li>
+<li>大量bug修复用于增强性能和稳定性</li>
+</ol>
+<h1 id="0x03-尾语"><a href="#0x03-尾语" class="headerlink" title="0x03 尾语"></a>0x03 尾语</h1><p>所以一个顶级的Implant应该是什么样：</p>
+<p>经典三部曲是：<br>VirtualAlloc + memcpy + CreateRemoteThread</p>
+<p>VirtualAlloc -&gt; 换成Module Stomping + Unwind Data Masking<br>参考：<a target="_blank" rel="noopener" href="https://github.com/klezVirus/BYOUD">https://github.com/klezVirus/BYOUD</a></p>
+<p>CreateRemoteThread -&gt; 换成Thread Hijacking</p>
+<p>Sleeping Masking</p>
+<p>每一个API的调用 -&gt; 换成Indirect Syscall + syscall时Stack Spoofing</p>
+<p>Process Instumentation Callback是Windows操作系统内核中一个未公开文档的功能，它允许用户态程序在内核即将返回用户态时，拦截并接管执行流程，借助Process Instumentation Callback实现载入时兼容CET</p>
+<p>借助COOP实现睡眠时Stack Masking兼容CET<br>参考：<a target="_blank" rel="noopener" href="https://www.matteomalvica.com/blog/2022/09/22/bypassing-intel-cet-counterfeit-objects/">https://www.matteomalvica.com/blog/2022/09/22/bypassing-intel-cet-counterfeit-objects/</a></p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>Author: </span><span class="post-copyright-info"><a href="http://example.com">ybdt</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>Link: </span><span class="post-copyright-info"><a href="http://example.com/2026/08/27/%E9%A1%B6%E7%BA%A7C2%E5%85%8D%E6%9D%80%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D/">http://example.com/2026/08/27/%E9%A1%B6%E7%BA%A7C2%E5%85%8D%E6%9D%80%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>Copyright Notice: </span><span class="post-copyright-info">All articles in this blog are licensed under <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless stating additionally.</span></div></div><div class="tag_share"><div class="post_share"><div class="social-share" data-image="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.3/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="next-post pull-full"><a href="/2026/08/13/%E5%85%8D%E6%9D%80%E5%AF%B9%E6%8A%97%E4%B9%8B%E7%9D%A1%E7%9C%A0%E6%B7%B7%E6%B7%86%E6%8A%80%E6%9C%AF%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90/" title="免杀对抗之睡眠混淆技术深度解析"><div class="cover" style="background: var(--default-bg-color)"></div><div class="pagination-info"><div class="label">Next</div><div class="next_info">免杀对抗之睡眠混淆技术深度解析</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="is-center"><div class="avatar-img"><img src="https://i.loli.net/2021/02/24/5O1day2nriDzjSu.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info__name">ybdt</div><div class="author-info__description"></div></div><div class="card-info-data site-data is-center"><a href="/archives/"><div class="headline">Articles</div><div class="length-num">51</div></a><a href="/tags/"><div class="headline">Tags</div><div class="length-num">0</div></a><a href="/categories/"><div class="headline">Categories</div><div class="length-num">8</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/ybdt"><i class="fab fa-github"></i><span>Follow Me</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>Announcement</span></div><div class="announcement_content">要想练就绝世武功，就要忍受常人难忍受的痛</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>Contents</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#0x01-%E5%89%8D%E8%A8%80"><span class="toc-number">1.</span> <span class="toc-text">0x01 前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#0x02-%E4%BB%8B%E7%BB%8D"><span class="toc-number">2.</span> <span class="toc-text">0x02 介绍</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#2-1-UI%E9%87%8D%E6%9E%84"><span class="toc-number">2.1.</span> <span class="toc-text">2.1 UI重构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-2-%E5%8F%AF%E8%BA%B2%E9%81%BFCET%E7%9A%84%E8%B0%83%E7%94%A8%E6%A0%88%E4%BC%AA%E8%A3%85%E6%8A%80%E6%9C%AF"><span class="toc-number">2.2.</span> <span class="toc-text">2.2 可躲避CET的调用栈伪装技术</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#CET"><span class="toc-number">2.2.1.</span> <span class="toc-text">CET</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF1%EF%BC%9Agadgets"><span class="toc-number">2.2.2.</span> <span class="toc-text">技术1：gadgets</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF2%EF%BC%9Asyscalls"><span class="toc-number">2.3.</span> <span class="toc-text">技术2：syscalls</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-3-BOF%E5%8A%A0%E8%BD%BD%E5%99%A8%E6%94%B9%E8%BF%9B"><span class="toc-number">2.4.</span> <span class="toc-text">2.3 BOF加载器改进</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-4-%E6%96%B0%E7%9A%84NHLoader%E5%8A%9F%E8%83%BD"><span class="toc-number">2.5.</span> <span class="toc-text">2.4 新的NHLoader功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-5-%E5%85%B6%E4%BB%96%E6%94%B9%E8%BF%9B"><span class="toc-number">2.6.</span> <span class="toc-text">2.5 其他改进</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#0x03-%E5%B0%BE%E8%AF%AD"><span class="toc-number">3.</span> <span class="toc-text">0x03 尾语</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>Recent Post</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/27/%E9%A1%B6%E7%BA%A7C2%E5%85%8D%E6%9D%80%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D/" title="顶级C2免杀技术介绍">顶级C2免杀技术介绍</a><time datetime="2026-08-27T15:52:39.000Z" title="Created 2026-08-27 23:52:39">2026-08-27</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/08/13/%E5%85%8D%E6%9D%80%E5%AF%B9%E6%8A%97%E4%B9%8B%E7%9D%A1%E7%9C%A0%E6%B7%B7%E6%B7%86%E6%8A%80%E6%9C%AF%E6%B7%B1%E5%BA%A6%E8%A7%A3%E6%9E%90/" title="免杀对抗之睡眠混淆技术深度解析">免杀对抗之睡眠混淆技术深度解析</a><time datetime="2026-08-13T08:48:13.000Z" title="Created 2026-08-13 16:48:13">2026-08-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/06/10/%E6%96%B0%E5%9E%8B%E6%B5%81%E9%87%8F%E4%BE%A7%E8%87%B4%E7%9B%B2EDR-Agent%E6%8A%80%E6%9C%AFEDRChoker%E8%A7%A3%E6%9E%90/" title="新型流量侧致盲EDR Agent技术EDRChoker解析">新型流量侧致盲EDR Agent技术EDRChoker解析</a><time datetime="2026-06-10T06:56:15.000Z" title="Created 2026-06-10 14:56:15">2026-06-10</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/05/28/AdaptixC2%E5%AE%A2%E6%88%B7%E7%AB%AF%E7%BC%96%E8%AF%91%E8%B8%A9%E5%9D%91/" title="AdaptixC2客户端编译踩坑">AdaptixC2客户端编译踩坑</a><time datetime="2026-05-28T12:35:03.000Z" title="Created 2026-05-28 20:35:03">2026-05-28</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/05/13/Windows%E6%9D%83%E9%99%90%E6%8F%90%E5%8D%87%E9%AB%98%E7%BA%A7%E5%88%A9%E7%94%A8%E6%8A%80%E6%9C%AF%E4%B9%8B%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E8%AF%BB%E5%88%B0SYSTEM%E6%9D%83%E9%99%90%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C/" title="Windows权限提升高级利用技术之任意文件读到SYSTEM权限代码执行">Windows权限提升高级利用技术之任意文件读到SYSTEM权限代码执行</a><time datetime="2026-05-13T13:21:05.000Z" title="Created 2026-05-13 21:21:05">2026-05-13</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">&copy;2020 - 2026 By ybdt</div><div class="framework-info"><span>Framework </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>Theme </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="Read Mode"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="Toggle Between Light And Dark Mode"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="Toggle between Single-column and Double-column"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="Setting"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="Table Of Contents"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="Back To Top"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=4.13.0"></script><script src="/js/main.js?v=4.13.0"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.33/dist/fancybox/fancybox.umd.min.js"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
