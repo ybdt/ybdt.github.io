@@ -1,3 +1,4 @@
+http://example.com/2026/12/20/Windows-PPL-Flaw-Deep-Dive-Why-a-Normal-User-Can-Suspend-EDR-Processes/
 http://example.com/2024/12/29/Parallels-Desktop%E8%99%9A%E6%8B%9F%E6%9C%BA%EF%BC%88PD%E8%99%9A%E6%8B%9F%E6%9C%BA%EF%BC%89%E8%BF%81%E7%A7%BB%E5%88%B0VMware-Workstation/
 http://example.com/about/index.html
 http://example.com/2026/08/27/%E9%A1%B6%E7%BA%A7C2%E5%85%8D%E6%9D%80%E6%8A%80%E6%9C%AF%E4%BB%8B%E7%BB%8D/
